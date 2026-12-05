@@ -6,6 +6,7 @@ import org.dromara.easyai.entity.Box;
 import org.dromara.easyai.entity.ThreeChannelMatrix;
 import org.dromara.easyai.function.ReLu;
 import org.dromara.easyai.i.OutBack;
+import org.dromara.easyai.i.Preprocess;
 import org.dromara.easyai.nerveCenter.NerveManager;
 import org.dromara.easyai.nerveEntity.SensoryNerve;
 import org.dromara.easyai.resnet.ResnetInput;
@@ -17,7 +18,7 @@ import org.dromara.easyai.tools.SoftNMS;
 
 import java.util.*;
 
-public class FastYolo {//yolo
+public class FastYolo {
     private final YoloConfig yoloConfig;
     private final NerveManager typeNerveManager;//识别网络
     private final ResnetManager resnetManager;//resnet分类网络
@@ -40,7 +41,6 @@ public class FastYolo {//yolo
     private final boolean powerTrust;
     private final boolean softNMS;//是否使用软nms
     private final float softNMSTh;//如果使用软nms则消除nms阈值
-
 
     public FastYolo(YoloConfig yoloConfig) throws Exception {
         float stepReduce = yoloConfig.getCheckStepReduce();
@@ -312,7 +312,7 @@ public class FastYolo {//yolo
         return mapping;
     }
 
-    public List<OutBox> look(ThreeChannelMatrix th, long eventID, Map<Integer, Float> typePd) throws Exception {
+    public List<OutBox> look(ThreeChannelMatrix th, long eventID, Map<Integer, Float> typePd, Preprocess preprocess) throws Exception {
         if (ready == 0) {
             throw new Exception("该模型没经过训练");
         } else if (ready == 1) {
@@ -334,31 +334,33 @@ public class FastYolo {//yolo
         for (int i = 0; i <= x - winHeight; i += heightStep) {
             for (int j = 0; j <= y - winWidth; j += widthStep) {
                 yoloTypeBack.clear();
-                ThreeChannelMatrix myTh = th.cutChannel(i, j, winHeight, winWidth);
-                if (resnet) {
-                    resnetManager.getRestNetInput().postFeature(myTh, yoloTypeBack, eventID, false, myPd);
-                    int mappingID = yoloTypeBack.getId();//映射id
-                    float out = yoloTypeBack.getOut();
-                    if (mappingID != typeBodies.size() + 1 && out > pth) {
-                        TypeBody typeBody = getTypeBodyByMappingID(mappingID);
-                        Box box = getBox(i, j, x, y, null, typeBody, yoloTypeBack, out);
-                        if (box != null) {
-                            box.setSoftMax(out);
-                            boxes.add(box);
+                if (preprocess == null || preprocess.pass(i, j, winHeight, winWidth)) {
+                    ThreeChannelMatrix myTh = th.cutChannel(i, j, winHeight, winWidth);
+                    if (resnet) {
+                        resnetManager.getRestNetInput().postFeature(myTh, yoloTypeBack, eventID, false, myPd);
+                        int mappingID = yoloTypeBack.getId();//映射id
+                        float out = yoloTypeBack.getOut();
+                        if (mappingID != typeBodies.size() + 1 && out > pth) {
+                            TypeBody typeBody = getTypeBodyByMappingID(mappingID);
+                            Box box = getBox(i, j, x, y, null, typeBody, yoloTypeBack, out);
+                            if (box != null) {
+                                box.setSoftMax(out);
+                                boxes.add(box);
+                            }
                         }
-                    }
-                } else {
-                    study(eventID, typeNerveManager.getConvInput(), myTh, false, null, yoloTypeBack, myPd);
-                    int mappingID = yoloTypeBack.getId();//映射id
-                    float out = yoloTypeBack.getOut();
-                    if (mappingID != typeBodies.size() + 1 && out > pth) {
-                        TypeBody typeBody = getTypeBodyByMappingID(mappingID);
-                        SensoryNerve convInput = typeBody.getPositionNerveManager().getConvInput();
-                        study(eventID, convInput, myTh, false, null, positionBack, null);
-                        Box box = getBox(i, j, x, y, positionBack, typeBody, null, out);
-                        if (box != null) {
-                            box.setSoftMax(out);
-                            boxes.add(box);
+                    } else {
+                        study(eventID, typeNerveManager.getConvInput(), myTh, false, null, yoloTypeBack, myPd);
+                        int mappingID = yoloTypeBack.getId();//映射id
+                        float out = yoloTypeBack.getOut();
+                        if (mappingID != typeBodies.size() + 1 && out > pth) {
+                            TypeBody typeBody = getTypeBodyByMappingID(mappingID);
+                            SensoryNerve convInput = typeBody.getPositionNerveManager().getConvInput();
+                            study(eventID, convInput, myTh, false, null, positionBack, null);
+                            Box box = getBox(i, j, x, y, positionBack, typeBody, null, out);
+                            if (box != null) {
+                                box.setSoftMax(out);
+                                boxes.add(box);
+                            }
                         }
                     }
                 }
