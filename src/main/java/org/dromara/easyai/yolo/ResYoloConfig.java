@@ -29,7 +29,7 @@ public class ResYoloConfig {
     private int hiddenDeep = 1;//分类网络线性层隐层神经元深度
     private int batchSize = 32;//批量训练数量
     private float otherPth = 0.1f;//负样本阈值
-    private float backGroundPD = 0.1f;//背景误差惩罚，该数值大于0.9 则相当于不施加惩罚
+    private float backGroundPD = 1f;//背景误差惩罚，该数值大于0.9 则相当于不施加惩罚
     private int typeDcnDeep = 0;//分类网络 使用可变形卷积深度，0为不可用
     private boolean powerTrust = false;//是否用概率值做可信度
     private boolean softNMS = false;//是否使用软nms
