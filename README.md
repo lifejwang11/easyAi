@@ -26,11 +26,14 @@ EasyAi入门与实战教程将于2027年春由清华大学出版社出版，敬�
 * 部分案例Demo代码地址: https://gitee.com/ldp_dpsmax/easy-ai-demo
 * 若对您的学习或生产有帮助，请留下您的STAR，您的一个简单的举动，对我来说却非常重要。
 
-### 图像检测部分
+## 封装应用层展示
+> 以下是已封装应用演示，这是EasyAi已封装应用服务，无需开发，可直接按照api说明调用
+
+### 目标检测
 
 * 使用EasyAi实现图像结算自动贩卖机视觉内核：
 
-<div align=center> <img src="https://myeasyai.cn/img/drink.png"></div>
+<div align=center> <img src="https://myeasyai.cn/img/drink.png" width="400"></div>
 
 ### 图像抠图
 
@@ -38,6 +41,14 @@ EasyAi入门与实战教程将于2027年春由清华大学出版社出版，敬�
 
 <img src="https://myeasyai.cn/img/cut.png" alt="Image 1" style="vertical-align:middle; display:inline-block; width:48%; margin-right:2%;">
 <img src="https://myeasyai.cn/img/cutting.png" alt="Image 2" style="vertical-align:middle; display:inline-block; width:48%;">
+
+## 衍生开源生态
+> 以下是目前已经衍生的部分已开源的项目生态
+
+### easyai-plate 车牌识别
+* EasyAi Plate 是一款中国车牌识别工具，基于 Java 17 和 Dromara 的开源人工智能框架 EasyAi 开发。它支持普通七位蓝牌、八位新能源绿牌、单排和双排黄牌。
+* 开源项目地址：https://gitee.com/yqy19970129/easyai-plate
+<div> <img src="https://myeasyai.cn/img/plate.png" ></div>
 
 ### 人脸识别
 
@@ -121,6 +132,12 @@ EasyAi入门与实战教程将于2027年春由清华大学出版社出版，敬�
 * Gitee 2025年度项目人工智能赛道top2
 
 <div><img src="https://myeasyai.cn/img/kaiyuan.jpg" width="400",height="400" alt="Gitee"></div>
+
+* 第四届开放原子大赛第八名优秀奖
+<div> <img src="https://myeasyai.cn/img/beijing.jpg" width="400" alt="Gitee"></div>
+
+* 首届上海大赛开源软件应用创新大奖第八名优秀奖
+<div> <img src="https://myeasyai.cn/img/shanghai.jpg" width="400" alt="Gitee"></div>
 
 * GitCode G-star项目
 
