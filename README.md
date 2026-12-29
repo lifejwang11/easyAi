@@ -1,5 +1,5 @@
 <div align=center> <img src="https://myeasyai.cn/img/EasyAi.png" width="220" height="220">
-<h3>我爸跟我说，我写这些东西还不如给我找个餐馆，让我去端盘子，或者给我找个超市去干收银。所以大家帮帮我，点击右上角 "Star" 支持一下，我要证明他错了，谢谢帮助！</h3>
+<h3>如果这个项目对你有帮助，就点击右上角的star,这对我是莫大的鼓舞。</h3>
 </div>
 
 # 前言
